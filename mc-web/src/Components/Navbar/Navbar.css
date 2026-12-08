@@ -1,0 +1,125 @@
+.navbar {
+  background-color: #14181c;
+  border-bottom: 1px solid #2c3440;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #fff;
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+.navbar-brand .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.navbar-brand .dot.orange {
+  background-color: #ff8000;
+}
+
+.navbar-brand .dot.green {
+  background-color: #00e054;
+}
+
+.navbar-brand .dot.blue {
+  background-color: #40bcf4;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.navbar-links button {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #9ab;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  padding: 6px 4px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.navbar-links button:hover {
+  color: #fff;
+}
+
+.navbar-links button.active {
+  color: #fff;
+  border-bottom-color: #00e054;
+}
+
+.navbar-links button.admin-link {
+  color: #ff8000;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.navbar-actions input {
+  background-color: #2c3440;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #fff;
+  padding: 8px 16px;
+  font-size: 0.88rem;
+  width: 210px;
+  outline: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.navbar-actions input::placeholder {
+  color: #89a;
+}
+
+.navbar-actions input:focus {
+  background-color: #384252;
+  border-color: #00e054;
+}
+
+.btn-logout {
+  background-color: #2c3440;
+  border: 1px solid #3c4654;
+  border-radius: 8px;
+  color: #cbd5e1;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-logout:hover {
+  background-color: #384252;
+  color: #fff;
+}

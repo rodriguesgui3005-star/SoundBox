@@ -1,0 +1,91 @@
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.auth-card {
+  background: #1b2026;
+  border: 1px solid #2c3440;
+  border-radius: 12px;
+  max-width: 420px;
+  width: 100%;
+  padding: 28px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #14181c;
+  padding: 4px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.auth-tabs button {
+  background: transparent;
+  border: none;
+  color: #9ab;
+  padding: 9px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.auth-tabs button.active {
+  background: #2c3440;
+  color: #00e054;
+}
+
+.auth-card h2 {
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  color: #9ab;
+  font-size: 0.85rem;
+  margin-bottom: 22px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.form-group input,
+.form-group select {
+  background: #14181c;
+  border: 1px solid #2c3440;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #fff;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #40bcf4;
+}
+
+.auth-submit-btn {
+  background: #00e054;
+  color: #101316;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-top: 6px;
+}

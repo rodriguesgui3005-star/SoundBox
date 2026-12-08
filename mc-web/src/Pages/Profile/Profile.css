@@ -1,0 +1,144 @@
+.profile-container {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 36px 20px;
+}
+
+.profile-banner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #1b2026;
+  border: 1px solid #2c3440;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00e054, #40bcf4);
+  color: #101316;
+  font-size: 2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-user-details {
+  flex: 1;
+}
+
+.profile-user-details p {
+  color: #9ab;
+  font-size: 0.9rem;
+  margin: 2px 0 8px;
+}
+
+.role-pill {
+  font-size: 0.75rem;
+  background: #2c3440;
+  color: #00e054;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.profile-stats {
+  display: flex;
+  gap: 24px;
+  text-align: center;
+}
+
+.profile-stats strong {
+  display: block;
+  font-size: 1.5rem;
+}
+
+.profile-stats span {
+  font-size: 0.8rem;
+  color: #9ab;
+}
+
+.profile-section-title {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #9ab;
+  border-bottom: 1px solid #2c3440;
+  padding-bottom: 8px;
+  margin: 24px 0 16px;
+}
+
+.profile-fav-grid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.profile-fav-item {
+  width: 120px;
+}
+
+.profile-fav-item img {
+  width: 120px;
+  height: 120px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.profile-fav-item span {
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-review-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #1b2026;
+  border: 1px solid #2c3440;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+.profile-review-row img {
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.profile-review-row p {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  margin-top: 4px;
+}
+
+.btn-remove-rev {
+  background: #2c3440;
+  color: #ef4444;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.empty-msg {
+  color: #678;
+  font-size: 0.9rem;
+}

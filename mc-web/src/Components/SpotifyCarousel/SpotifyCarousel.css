@@ -1,0 +1,229 @@
+/* BANNER DE CONEXÃO INICIAL */
+.spotify-connect-banner {
+  background: linear-gradient(135deg, #16241c 0%, #1b2026 65%, #14181c 100%);
+  border: 1px solid rgba(29, 185, 84, 0.35);
+  border-radius: 14px;
+  padding: 28px 32px;
+  margin-bottom: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.spotify-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #1db954;
+  background: rgba(29, 185, 84, 0.15);
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.spotify-connect-info h2 {
+  font-size: 1.45rem;
+  margin-bottom: 6px;
+}
+
+.spotify-connect-info p {
+  color: #9ab;
+  font-size: 0.92rem;
+  max-width: 560px;
+}
+
+.btn-spotify-connect {
+  background-color: #1db954;
+  color: #101316;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 24px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn-spotify-connect:hover {
+  background-color: #1ed760;
+  transform: scale(1.03);
+}
+
+/* CARROSSEL DE BANNERS ESCROLÁVEIS */
+.spotify-carousel-section {
+  margin-bottom: 42px;
+}
+
+.spotify-carousel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.spotify-live-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #1db954;
+}
+
+.spotify-carousel-top h2 {
+  font-size: 1.4rem;
+  margin-top: 2px;
+}
+
+.spotify-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scroll-arrow {
+  background: #2c3440;
+  border: none;
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-arrow:hover {
+  background: #1db954;
+  color: #101316;
+}
+
+.btn-spotify-disconnect {
+  background: transparent;
+  border: 1px solid #2c3440;
+  color: #9ab;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  margin-left: 6px;
+}
+
+.btn-spotify-disconnect:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* TRILHA HORIZONTAL ESCROLÁVEL */
+.spotify-banners-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+}
+
+.spotify-banners-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.spotify-banners-track::-webkit-scrollbar-track {
+  background: #14181c;
+}
+
+.spotify-banners-track::-webkit-scrollbar-thumb {
+  background: #2c3440;
+  border-radius: 10px;
+}
+
+.spotify-banner-card {
+  position: relative;
+  min-width: 340px;
+  height: 195px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #2c3440;
+  scroll-snap-align: start;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.spotify-banner-card:hover {
+  transform: translateY(-3px);
+  border-color: #1db954;
+}
+
+.spotify-banner-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.65);
+  transition: transform 0.35s ease;
+}
+
+.spotify-banner-card:hover .spotify-banner-bg {
+  transform: scale(1.06);
+}
+
+.spotify-banner-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(16, 19, 22, 0.92) 0%, rgba(16, 19, 22, 0.45) 100%);
+}
+
+.spotify-banner-content {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.spotify-reason-tag {
+  align-self: flex-start;
+  background: rgba(29, 185, 84, 0.22);
+  color: #4ade80;
+  border: 1px solid rgba(29, 185, 84, 0.4);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 4px;
+  margin-bottom: auto;
+}
+
+.spotify-banner-content h3 {
+  font-size: 1.25rem;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spotify-banner-content p {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  margin-bottom: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-banner-rate {
+  align-self: flex-start;
+  background: #00e054;
+  color: #101316;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.8rem;
+}

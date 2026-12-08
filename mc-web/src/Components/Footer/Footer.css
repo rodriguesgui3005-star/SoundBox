@@ -1,0 +1,39 @@
+.footer {
+  background-color: #101316;
+  border-top: 1px solid #2c3440;
+  padding: 28px 20px;
+  margin-top: 48px;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-links button {
+  background: none;
+  border: none;
+  color: #9ab;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.footer-links button:hover {
+  color: #00e054;
+}
+
+.footer-inner p {
+  color: #678;
+  font-size: 0.8rem;
+}
