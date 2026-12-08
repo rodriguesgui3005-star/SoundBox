@@ -1,0 +1,95 @@
+-- 1. Criação do Banco de Dados
+CREATE DATABASE IF NOT EXISTS mc_web
+  DEFAULT CHARACTER SET utf8mb4
+  DEFAULT COLLATE utf8mb4_unicode_ci;
+
+USE mc_web;
+
+-- ==========================================================
+-- 2. TABELA DE USUÁRIOS (Login, Cargos e Tokens do Spotify)
+-- ==========================================================
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('user', 'admin') NOT NULL DEFAULT 'user',
+  spotify_access_token TEXT NULL,
+  spotify_refresh_token TEXT NULL,
+  spotify_token_expires_at DATETIME NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- ==========================================================
+-- 3. TABELA DE ÁLBUNS DO CATÁLOGO (Gerenciada pelo Admin)
+-- ==========================================================
+CREATE TABLE albums (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  spotify_id VARCHAR(100) NULL UNIQUE,
+  title VARCHAR(150) NOT NULL,
+  artist VARCHAR(150) NOT NULL,
+  release_year INT NOT NULL,
+  genre VARCHAR(80) NOT NULL DEFAULT 'Pop / Rock',
+  cover_url TEXT NOT NULL,
+  created_by INT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_albums_user FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
+);
+
+-- ==========================================================
+-- 4. TABELA DE AVALIAÇÕES / REVIEWS
+-- (Aceita tanto álbuns do catálogo quanto faixas do Spotify)
+-- ==========================================================
+CREATE TABLE reviews (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  album_id INT NULL,
+  spotify_track_id VARCHAR(100) NULL,
+  item_title VARCHAR(150) NOT NULL,
+  item_artist VARCHAR(150) NOT NULL,
+  item_year INT NULL,
+  item_cover_url TEXT NULL,
+  rating TINYINT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  liked BOOLEAN NOT NULL DEFAULT FALSE,
+  review_text TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_reviews_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_reviews_album FOREIGN KEY (album_id) REFERENCES albums(id) ON DELETE CASCADE
+);
+
+-- ==========================================================
+-- 5. TABELA DE RECOMENDAÇÕES DO SPOTIFY (Cache por usuário)
+-- ==========================================================
+CREATE TABLE spotify_recommendations (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  spotify_track_id VARCHAR(100) NOT NULL,
+  track_title VARCHAR(150) NOT NULL,
+  album_title VARCHAR(150) NOT NULL,
+  artist_name VARCHAR(150) NOT NULL,
+  release_year INT NULL,
+  cover_url TEXT NOT NULL,
+  reason VARCHAR(120) NULL,
+  rank_position INT NOT NULL DEFAULT 1,
+  synced_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_spotify_rec_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  UNIQUE KEY uq_user_track (user_id, spotify_track_id)
+);
+
+-- ==========================================================
+-- 6. DADOS INICIAIS (Álbuns em destaque)
+-- ==========================================================
+INSERT INTO albums (title, artist, release_year, genre, cover_url) VALUES
+('To Pimp a Butterfly', 'Kendrick Lamar', 2015, 'Hip-Hop', 'https://upload.wikimedia.org/wikipedia/en/f/f6/Kendrick_Lamar_-_To_Pimp_a_Butterfly.png'),
+('Clube da Esquina', 'Milton Nascimento & Lô Borges', 1972, 'MPB', 'https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4e/09/97/4e099733-5399-8730-3f72-6458a99335e2/00724383194759.rgb.jpg/600x600bb.jpg'),
+('In Rainbows', 'Radiohead', 2007, 'Rock Alternativo', 'https://upload.wikimedia.org/wikipedia/en/1/14/Inrainbowscover.png'),
+('Blonde', 'Frank Ocean', 2016, 'R&B', 'https://upload.wikimedia.org/wikipedia/en/a/a0/Blonde_-_Frank_Ocean.jpeg'),
+('Random Access Memories', 'Daft Punk', 2013, 'Eletrônica', 'https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e2/61/f8/e261f8c1-73db-9a7a-c89e-1068f19970e0/886443919266.jpg/600x600bb.jpg'),
+('Igor', 'Tyler, The Creator', 2019, 'Neo-Soul', 'https://upload.wikimedia.org/wikipedia/en/5/51/Igor_-_Tyler%2C_the_Creator.jpg');
+
+ALTER TABLE users
+ADD COLUMN bio VARCHAR(255) DEFAULT NULL,
+ADD COLUMN avatar_url TEXT DEFAULT NULL;
+
+ALTER TABLE users MODIFY COLUMN avatar_url MEDIUMTEXT DEFAULT NULL;
